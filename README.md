@@ -77,15 +77,70 @@ The training and experiment workflow is documented in [`TrafficVision_AI.ipynb`]
 
 ### Training artifacts
 
-The repository includes selected plots and evaluation visualizations from the experiment:
+The repository includes selected plots and evaluation visualizations from the experiment. The previews below are intentionally displayed as compact thumbnails; select an image to open the full-size artifact.
 
-- Training results: [`results.png`](public/images/training/results.png)
-- Confusion matrix: [`confusion_matrix.png`](public/images/training/confusion_matrix.png)
-- Precision-recall curve: [`BoxPR_curve.png`](public/images/training/BoxPR_curve.png)
-- Precision curve: [`BoxP_curve.png`](public/images/training/BoxP_curve.png)
-- Recall curve: [`BoxR_curve.png`](public/images/training/BoxR_curve.png)
-- F1 curve: [`BoxF1_curve.png`](public/images/training/BoxF1_curve.png)
-- Validation prediction example: [`val_batch0_pred.jpg`](public/images/training/val_batch0_pred.jpg)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="public/images/training/results.png">
+        <img src="public/images/training/results.png" width="320" alt="YOLO11n training results overview">
+      </a><br>
+      <strong>Training results</strong><br>
+      <sub><a href="public/images/training/results.png">Open full-size image</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="public/images/training/confusion_matrix.png">
+        <img src="public/images/training/confusion_matrix.png" width="320" alt="YOLO11n confusion matrix">
+      </a><br>
+      <strong>Confusion matrix</strong><br>
+      <sub><a href="public/images/training/confusion_matrix.png">Open full-size image</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="public/images/training/BoxPR_curve.png">
+        <img src="public/images/training/BoxPR_curve.png" width="320" alt="Precision-recall curve">
+      </a><br>
+      <strong>Precision–recall curve</strong><br>
+      <sub><a href="public/images/training/BoxPR_curve.png">Open full-size image</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="public/images/training/BoxP_curve.png">
+        <img src="public/images/training/BoxP_curve.png" width="320" alt="Precision curve">
+      </a><br>
+      <strong>Precision curve</strong><br>
+      <sub><a href="public/images/training/BoxP_curve.png">Open full-size image</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="public/images/training/BoxR_curve.png">
+        <img src="public/images/training/BoxR_curve.png" width="320" alt="Recall curve">
+      </a><br>
+      <strong>Recall curve</strong><br>
+      <sub><a href="public/images/training/BoxR_curve.png">Open full-size image</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="public/images/training/BoxF1_curve.png">
+        <img src="public/images/training/BoxF1_curve.png" width="320" alt="F1 curve">
+      </a><br>
+      <strong>F1 curve</strong><br>
+      <sub><a href="public/images/training/BoxF1_curve.png">Open full-size image</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="public/images/training/val_batch0_pred.jpg">
+        <img src="public/images/training/val_batch0_pred.jpg" width="320" alt="Validation batch prediction example">
+      </a><br>
+      <strong>Validation prediction example</strong><br>
+      <sub><a href="public/images/training/val_batch0_pred.jpg">Open full-size image</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <sub>Selected training and evaluation artifacts from the YOLO11n experiment.</sub>
+    </td>
+  </tr>
+</table>
 
 ## 4. Evaluation
 
@@ -233,4 +288,4 @@ The GitHub Pages presentation is published from the root `index.html`; its infer
 
 ---
 
-**Created by Wisnu Parijata for the Timedoor Indonesia AI Engineer Intern assessment.**
+**Created by Wisnu Parijata.**
