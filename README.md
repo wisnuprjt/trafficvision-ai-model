@@ -1,63 +1,38 @@
 # TrafficVision AI
-### Smart Traffic Monitoring with YOLO11n
 
-TrafficVision AI is a computer-vision prototype for detecting and classifying vehicles in traffic-camera images. It uses a fine-tuned **YOLO11n** object-detection model and provides a browser-based interface powered by **ONNX Runtime Web**.
+### Smart Traffic Monitoring · Computer Vision · YOLO11n
 
-The project was developed as a proof of concept using a public vehicle-detection dataset. The model was trained and evaluated in Google Colab; the exported ONNX model is used by the web application for in-browser inference.
+TrafficVision AI is a computer-vision proof of concept that detects and classifies vehicles in traffic-camera images. It uses a custom-trained YOLO11n object-detection model with eight vehicle categories. The trained model is also exported to ONNX and integrated into a browser-based demo powered by ONNX Runtime Web.
 
-> **Project status:** Proof of concept. The reported metrics come from the held-out static-image test set and should not be interpreted as a guarantee of performance on every live camera, location, weather, or lighting condition.
+## Project links
 
----
+| Resource | Link |
+|---|---|
+| **Live Demo** | [https://trafficvisionai.vercel.app/](https://trafficvisionai.vercel.app/) |
+| **GitHub Pages** | [https://wisnuprjt.github.io/trafficvision-ai-model/](https://wisnuprjt.github.io/trafficvision-ai-model/) |
+| **Model Repository** | [https://github.com/wisnuprjt/trafficvision-ai-model](https://github.com/wisnuprjt/trafficvision-ai-model) |
 
-## Preview
-
-The repository includes training and evaluation visualizations generated during the experiment.
-
-### Training results
-![YOLO training results](public/images/training/results.png)
-
-### Confusion matrix
-![Confusion matrix](public/images/training/confusion_matrix.png)
-
-### Precision-recall curve
-![Precision-recall curve](public/images/training/BoxPR_curve.png)
-
-### Example validation predictions
-![Validation predictions](public/images/training/val_batch0_pred.jpg)
-
-Additional training visualizations are available in [`public/images/training/`](public/images/training/).
+> **Project scope:** This is a proof of concept for static traffic-image vehicle detection. The browser demo can also analyze sampled camera frames, but the reported model metrics below are from the held-out static-image test split. They should not be interpreted as a guarantee of performance in every real-world traffic environment.
 
 ---
 
-## Key features
+## 1. Problem and objective
 
-- Detects vehicles in uploaded traffic images and camera frames.
-- Classifies detected objects into eight vehicle categories.
-- Displays bounding boxes, predicted classes, and confidence scores.
-- Runs model inference in the browser using ONNX Runtime Web.
-- Includes model training, evaluation, inference, and ONNX-export documentation in a Jupyter/Google Colab notebook.
+The project explores how computer vision can support a Smart City traffic-monitoring dashboard. Given a traffic-camera image, the model predicts vehicle locations with bounding boxes and assigns each detected vehicle to one of eight categories.
 
-## Vehicle categories
+The main objectives are to:
 
-The model uses the following eight classes:
+- Build an object-detection pipeline using a pretrained YOLO model.
+- Prepare and split an open-source vehicle-detection dataset.
+- Fine-tune and evaluate the model using Python and PyTorch-based tooling.
+- Run inference on sample traffic images and save visual prediction outputs.
+- Export the trained model to ONNX for browser-based inference.
 
-| Class ID | Category |
-|---:|---|
-| 0 | auto |
-| 1 | bus |
-| 2 | car |
-| 3 | lcv |
-| 4 | motorcycle |
-| 5 | multiaxle |
-| 6 | tractor |
-| 7 | truck |
+## 2. Dataset and preparation
 
-## Dataset
+**Dataset:** [Vehicle Detection 8 Classes — Kaggle](https://www.kaggle.com/datasets/sakshamjn/vehicle-detection-8-classes-object-detection)
 
-**Vehicle Detection 8 Classes**  
-Source: [Kaggle – Vehicle Detection 8 Classes](https://www.kaggle.com/datasets/sakshamjn/vehicle-detection-8-classes-object-detection)
-
-The prepared dataset contains **8,209 images** and **26,053 bounding-box annotations** across the eight classes. The final split used a fixed random seed (42):
+The prepared dataset contains **8,209 images** and **26,053 bounding-box annotations** across eight vehicle classes.
 
 | Split | Images |
 |---|---:|
@@ -66,176 +41,196 @@ The prepared dataset contains **8,209 images** and **26,053 bounding-box annotat
 | Test | 842 |
 | **Total** | **8,209** |
 
-The dataset was checked for duplicate files, missing/orphan labels, empty annotations, and bounding-box boundary anomalies. Eighteen images with empty label files were retained as negative samples.
+The split was generated using random seed `42`. Dataset preparation included checks for duplicate images, label consistency, empty annotations, and bounding-box boundary anomalies. Eighteen images with empty label files were retained as negative samples.
 
-Please review and comply with the dataset provider's license and attribution terms before redistributing any dataset content. The dataset itself is not included in this repository.
+### Vehicle classes
 
-## Model and experiment
+| Class ID | Category |
+|---:|---|
+| 0 | Auto |
+| 1 | Bus |
+| 2 | Car |
+| 3 | LCV |
+| 4 | Motorcycle |
+| 5 | Multiaxle |
+| 6 | Tractor |
+| 7 | Truck |
 
-- **Architecture:** YOLO11n
-- **Framework:** Ultralytics / PyTorch
-- **Training environment:** Google Colab with NVIDIA T4 GPU
-- **Training duration:** 30 epochs
-- **Image size:** 640 × 640
-- **Batch size:** 16
-- **Random seed:** 42
-- **Deployment format:** ONNX
-- **ONNX input:** `[1, 3, 640, 640]`
-- **ONNX output:** `[1, 12, 8400]` (4 box values + 8 class scores)
+The dataset itself is not included in this repository. Please follow the dataset provider's license and attribution terms when using or redistributing dataset content.
 
-### Held-out test results
+## 3. Model and implementation
 
-Evaluation was performed on 842 test images containing 2,530 ground-truth instances.
+| Item | Configuration |
+|---|---|
+| Model | YOLO11n (pretrained, fine-tuned) |
+| Framework | Ultralytics / PyTorch |
+| Training environment | Google Colab, NVIDIA T4 GPU |
+| Epochs | 30 |
+| Input resolution | 640 × 640 |
+| Batch size | 16 |
+| Random seed | 42 |
+| Export format | ONNX |
+| ONNX input shape | `[1, 3, 640, 640]` |
+| ONNX output shape | `[1, 12, 8400]` |
+
+The training and experiment workflow is documented in [`TrafficVision_AI.ipynb`](TrafficVision_AI.ipynb). The notebook covers dataset preparation, model training, evaluation, inference, and ONNX export/inspection. Its saved outputs document the completed experiment; rerunning the full training process is not necessary just to review the reported results.
+
+### Training artifacts
+
+The repository includes selected plots and evaluation visualizations from the experiment:
+
+- Training results: [`results.png`](public/images/training/results.png)
+- Confusion matrix: [`confusion_matrix.png`](public/images/training/confusion_matrix.png)
+- Precision-recall curve: [`BoxPR_curve.png`](public/images/training/BoxPR_curve.png)
+- Precision curve: [`BoxP_curve.png`](public/images/training/BoxP_curve.png)
+- Recall curve: [`BoxR_curve.png`](public/images/training/BoxR_curve.png)
+- F1 curve: [`BoxF1_curve.png`](public/images/training/BoxF1_curve.png)
+- Validation prediction example: [`val_batch0_pred.jpg`](public/images/training/val_batch0_pred.jpg)
+
+## 4. Evaluation
+
+The final evaluation was performed on the held-out test split of **842 images containing 2,530 ground-truth instances**.
 
 | Metric | Result |
 |---|---:|
-| Precision | 77.59% |
-| Recall | 78.42% |
-| mAP@50 | 83.95% |
-| mAP@50–95 | 59.66% |
+| Precision | **77.59%** |
+| Recall | **78.42%** |
+| mAP@50 | **83.95%** |
+| mAP@50–95 | **59.66%** |
 
-Inference speed measured on the Colab T4 environment was approximately 4.9 ms per image for the model inference stage. Actual performance varies with hardware, browser, and input conditions.
+### Class-wise mAP@50
 
----
+| Vehicle class | mAP@50 |
+|---|---:|
+| Auto | 87.6% |
+| Bus | 86.3% |
+| Car | 93.9% |
+| LCV | 66.2% |
+| Motorcycle | 87.5% |
+| Multiaxle | 76.5% |
+| Tractor | 95.8%* |
+| Truck | 77.9% |
 
-## Repository structure
+*The tractor result is based on a comparatively small number of test instances (18), so it should be interpreted cautiously.*
 
-```text
-.
-├── docs/                       # Static project presentation (GitHub Pages)
-├── ml/
-│   ├── configs/                # Dataset configuration
-│   ├── notebooks/              # Training / experiment notebooks
-│   └── scripts/                # ONNX export and inspection utilities
-├── public/
-│   ├── images/
-│   │   └── training/           # Training plots and prediction examples
-│   └── models/
-│       └── best.onnx           # Exported model used by the web app
-├── reports/
-│   ├── evaluation/             # Evaluation artifacts
-│   └── inference/              # Inference outputs and CSV summaries
-├── src/
-│   ├── app/                    # Next.js routes and UI
-│   ├── components/             # UI components
-│   ├── hooks/                  # Browser camera hook
-│   ├── lib/model/              # ONNX loading, preprocessing and postprocessing
-│   └── types/                  # TypeScript types
-├── requirements.txt            # Python / ML dependencies
-├── package.json                # Node.js dependencies and scripts
-└── README.md
-```
+The recorded inference time during evaluation on the Colab T4 environment was approximately **4.9 ms per image for the model inference stage**. This is a GPU experiment measurement, not the browser inference time. Browser inference time depends on the user's device and browser and is measured in the Live Demo.
 
-## Installation and running locally
+## 5. Inference examples
 
-The project has two environments:
+The repository's [`assets/inference/`](assets/inference/) directory contains **10 saved prediction visualizations**. Each image displays the model's predicted bounding boxes, vehicle labels, and confidence scores.
 
-1. **Web application:** Next.js, React, TypeScript, and ONNX Runtime Web.
-2. **ML workflow:** Python dependencies for dataset preparation, training, evaluation, and ONNX export.
+These images are qualitative examples generated from the original `dataset_clean` image collection. They are provided to demonstrate the inference output; they are **not claimed as a separate 10-image held-out test benchmark**. Quantitative performance is reported using the full 842-image held-out test split above. The project presentation page also displays the 10 visual examples.
 
-### 1. Run the web application
+## 6. Run locally
 
-Requirements:
-- Node.js 22 or later
-- npm
+### Requirements
 
-Install dependencies and start the development server:
+- Python 3.10–3.12 recommended
+- pip
+- The trained checkpoint [`best.pt`](best.pt)
+- A traffic image for inference
 
-```bash
-npm install
-npm run dev
-```
+### Install dependencies
 
-Open [http://localhost:3000](http://localhost:3000).
+Create and activate a virtual environment:
 
-For a production build:
+**Windows (PowerShell)**
 
-```bash
-npm run build
-npm run start
-```
-
-The web application loads the ONNX model from `public/models/best.onnx`. Make sure the model file is present at that exact path.
-
-### 2. Set up the Python environment
-
-Python 3.10–3.12 is recommended for broad compatibility with the ML dependencies. Create and activate a virtual environment:
-
-**Windows (PowerShell):**
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+**macOS / Linux**
+
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the Python dependencies:
+Install the dependencies:
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-For GPU training, install a PyTorch build compatible with the CUDA version and GPU available on your machine. Google Colab's preconfigured runtime was used for the reported experiment.
+For GPU training, install a PyTorch build compatible with your local CUDA and GPU environment. The reported experiment was run in Google Colab using its preconfigured environment.
 
-### 3. Run the experiment notebook
+### Run inference with the trained checkpoint
 
-Open `TrafficVision_AI.ipynb` (or the notebook stored under `ml/notebooks/`) in Google Colab or Jupyter.
+After installing the dependencies, run the following Python code from the repository root. Replace `path/to/traffic-image.jpg` with the path to your own image.
 
-The notebook documents the workflow:
-1. Load and validate the prepared dataset.
-2. Inspect and correct annotation issues.
-3. Create train/validation/test splits.
-4. Fine-tune YOLO11n.
-5. Evaluate the model on the held-out test split.
-6. Run inference on unseen test images.
-7. Export and inspect the ONNX model.
+```python
+from ultralytics import YOLO
 
-**Dataset note:** The notebook was originally prepared for Google Colab and uses `/content/...` paths in some cells. To run it locally, update those paths to your local dataset and output directories, and ensure the dataset follows the expected YOLO directory structure. The notebook's saved outputs document the completed experiment; rerunning training is not required just to inspect the results.
+# Load the trained YOLO11n checkpoint
+model = YOLO("best.pt")
 
-### 4. Export the ONNX model (optional)
+# Run vehicle detection on a traffic image
+results = model.predict(
+    source="path/to/traffic-image.jpg",
+    imgsz=640,
+    conf=0.25,
+    save=True,
+)
 
-If you need to regenerate the ONNX file from the trained checkpoint, place `best.pt` at the repository root and run:
-
-```bash
-python ml/scripts/export-onnx.py
-python ml/scripts/inspect-onnx.py
+# Print detected classes and confidence scores
+for result in results:
+    for box in result.boxes:
+        class_id = int(box.cls[0])
+        confidence = float(box.conf[0])
+        class_name = model.names[class_id]
+        print(f"{class_name}: {confidence:.3f}")
 ```
 
-The exported model is expected at:
+Ultralytics saves the annotated prediction image under its `runs/detect/predict/` output directory by default.
+
+### Review the experiment notebook
+
+Open [`TrafficVision_AI.ipynb`](TrafficVision_AI.ipynb) in [Google Colab](https://colab.research.google.com/) or Jupyter Notebook. The notebook was developed for a Colab environment and uses `/content/...` paths in some cells. To rerun it locally, update those paths and provide the dataset in the expected YOLO directory structure.
+
+## 7. Browser demo architecture
+
+The Live Demo uses the exported ONNX model with **ONNX Runtime Web**. Image preprocessing, model inference, and postprocessing run in the browser. The application does not send the input image to an inference API or upload it to a backend for model inference.
+
+The web application is maintained separately from this model repository:
+
+- Live application: [trafficvisionai.vercel.app](https://trafficvisionai.vercel.app/)
+- Web application source: [github.com/wisnuprjt/trafficvisionai](https://github.com/wisnuprjt/trafficvisionai)
+
+## 8. Repository structure
 
 ```text
-public/models/best.onnx
+trafficvision-ai-model/
+├── assets/
+│   └── inference/              # 10 saved inference visualizations
+├── public/
+│   └── images/
+│       └── training/           # Training plots and evaluation artifacts
+├── README.md
+├── index.html                  # GitHub Pages project presentation
+├── TrafficVision_AI.ipynb      # Python training and experiment notebook
+├── best.pt                     # Trained YOLO11n checkpoint
+└── requirements.txt            # Python / ML dependencies
 ```
 
-This step is optional when the repository already contains the trained `best.onnx` model.
+The GitHub Pages presentation is published from the root `index.html`; its inference gallery uses the images in `assets/inference/`.
 
----
+## 9. Limitations
 
-## Source code and artifacts
-
-- **Experiment notebook:** `TrafficVision_AI.ipynb`
-- **Python dependencies:** `requirements.txt`
-- **Web application dependencies:** `package.json`
-- **Exported model:** `public/models/best.onnx`
-- **Training visualizations:** `public/images/training/`
-- **Evaluation and inference artifacts:** `reports/`
-
-Do not commit the full dataset, private credentials, or large temporary training files unless explicitly required. Check repository file-size limits before uploading model binaries.
-
-## Limitations
-
-- The model was trained on one public dataset; its class distribution and camera perspectives may not represent all traffic environments.
-- Static-image test performance does not establish real-time video performance in every deployment scenario.
-- Small or partially occluded vehicles may be harder to detect.
-- The 10-image qualitative inference sample is illustrative; quantitative conclusions should be based on the full held-out test evaluation.
+- The dataset is a public benchmark-style collection and may not represent every traffic camera, region, weather condition, or lighting environment.
+- Detection quality can decrease for small, distant, blurred, or occluded vehicles.
+- The reported metrics describe the held-out static-image test split; they do not establish performance across all live-camera conditions.
+- Browser inference speed varies by device, browser, and available hardware acceleration.
+- The inference gallery is qualitative and should not be interpreted as an additional quantitative test set.
 
 ## Acknowledgements
 
-- Dataset: [Saksham Jain – Vehicle Detection 8 Classes](https://www.kaggle.com/datasets/sakshamjn/vehicle-detection-8-classes-object-detection)
-- Detection framework: [Ultralytics](https://github.com/ultralytics/ultralytics)
-- Browser inference: [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html)
+- Dataset: [Saksham Jain — Vehicle Detection 8 Classes](https://www.kaggle.com/datasets/sakshamjn/vehicle-detection-8-classes-object-detection)
+- Model framework: [Ultralytics](https://github.com/ultralytics/ultralytics)
+- Browser inference runtime: [ONNX Runtime Web](https://onnxruntime.ai/docs/get-started/with-javascript/web.html)
+
+---
+
+**Created by Wisnu Parijata for the Timedoor Indonesia AI Engineer Intern assessment.**
