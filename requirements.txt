@@ -1,0 +1,15 @@
+# TrafficVision AI — Python / ML dependencies
+# Install with: python -m pip install -r requirements.txt
+#
+# For GPU training, install a PyTorch build that matches your local CUDA setup.
+# The experiment was trained in Google Colab with a preconfigured PyTorch runtime.
+
+ultralytics==8.4.225
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxslim==0.1.99
+numpy>=2.0,<3.0
+pandas>=2.2,<3.0
+Pillow>=10.0
+matplotlib>=3.9
+PyYAML>=6.0
